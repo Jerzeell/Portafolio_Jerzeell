@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+
+:root {
+    --bg-oscuro: #060913; 
+    --fondo-cristal: rgba(16, 24, 43, 0.7); 
+    --borde-cristal: rgba(59, 130, 246, 0.25); 
+    --texto-claro: #ffffff;
+    --texto-gris: #cbd5e1;
+    --gradiente-primario: linear-gradient(135deg, #2563eb 0%, #8b5cf6 100%);
+    --gradiente-hover: linear-gradient(135deg, #3b82f6 0%, #a855f7 100%);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-oscuro);
+    color: var(--texto-claro);
+    margin: 0; padding: 0; min-height: 100vh;
+}
+
+/* --- ANIMACIÓN DE FONDO EN MOVIMIENTO --- */
+.fondo-animado {
+    background: linear-gradient(-45deg, #060913, #1e1b4b, #172554, #060913);
+    background-size: 400% 400%;
+    animation: moverFondo 15s ease infinite;
+}
+
+@keyframes moverFondo {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- BARRA DE NAVEGACIÓN --- */
+.navbar, .header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 40px; background: rgba(6, 9, 19, 0.7);
+    backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255,255,255,0.05);
+    position: sticky; top: 0; z-index: 1000;
+}
+.nav-logo { display: flex; align-items: center; }
+.nav-botones { display: flex; gap: 15px; }
+
+/* --- HERO SECTION (LA GALAXIA GIGANTE DEL INICIO) --- */
+.hero-section {
+    min-height: 85vh; 
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 20px; position: relative;
+    border-bottom: 1px solid var(--borde-cristal);
+    background: linear-gradient(rgba(6, 9, 19, 0.8), rgba(6, 9, 19, 0.8)), 
+                url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.hero-contenido { max-width: 900px; z-index: 2; }
+.hero-titulo {
+    font-size: clamp(3.5em, 8vw, 6em); 
+    font-weight: 800; line-height: 1.05; margin: 0 0 25px 0;
+    letter-spacing: -0.04em; 
+    background: linear-gradient(to right, #ffffff 30%, #93c5fd 100%);
+    -webkit-background-clip: text; color: transparent;
+    text-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+.hero-subtitulo { font-size: 1.2em; color: var(--texto-gris); max-width: 700px; margin: 0 auto 40px; line-height: 1.6;}
+
+/* --- CONTENEDORES GLOBALES --- */
+.contenedor { padding: 60px 20px; max-width: 1100px; margin: auto; }
+.titulo-pagina { color: #3b82f6; font-size: 2.2em; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 30px; text-shadow: 0 2px 10px rgba(0,0,0,0.5); text-align: center; }
+
+.glass-panel {
+    background: var(--fondo-cristal); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--borde-cristal); border-radius: 15px;
+}
+
+/* --- CUADRÍCULAS (GRIDS PARA UNIDADES, SEMANAS Y RECURSOS) --- */
+.grid-unidades, .grid-semanas, .contenedor-tarjetas { 
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; 
+}
+
+/* --- TARJETAS BASE (EFECTO FLOTAR) --- */
+.tarjeta-unidad, .tarjeta-semana, .tarjeta-recurso {
+    background: var(--fondo-cristal); border: 1px solid var(--borde-cristal);
+    border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.tarjeta-unidad:hover, .tarjeta-semana:hover, .tarjeta-recurso:hover { 
+    transform: translateY(-10px); border-color: #8b5cf6; box-shadow: 0 20px 40px rgba(0,0,0,0.4); 
+}
+
+/* --- ESTILOS ESPECÍFICOS: UNIDADES --- */
+.tarjeta-unidad { padding: 35px 30px; text-align: center; }
+.tarjeta-unidad h3 { color: white; margin: 15px 0 10px 0; font-weight: 700; font-size: 1.4em;}
+.tarjeta-unidad p { color: var(--texto-gris); font-size: 0.9em; flex-grow: 1; margin-bottom: 25px; line-height: 1.5; }
+
+/* --- ESTILOS ESPECÍFICOS: SEMANAS (FOTOS) --- */
+.semana-img-contenedor {
+    height: 150px; width: 100%; background: rgba(0,0,0,0.3);
+    display: flex; justify-content: center; align-items: center; overflow: hidden;
+}
+.semana-img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; transition: 0.4s; }
+.tarjeta-semana:hover .semana-img { opacity: 1; transform: scale(1.1); }
+.semana-cuerpo { padding: 25px; text-align: center; display: flex; flex-direction: column; flex-grow: 1; }
+.semana-cuerpo h3 { margin: 0 0 10px; font-size: 1.25em; color: white; font-weight: 700;}
+.semana-cuerpo p { font-size: 0.9em; color: var(--texto-gris); line-height: 1.5; margin-bottom: 20px; flex-grow: 1; }
+
+/* --- ESTILOS ESPECÍFICOS: RECURSOS --- */
+.recurso-icono-zona { 
+    height: 160px; display: flex; justify-content: center; align-items: center; 
+    background: rgba(0,0,0,0.4); border-bottom: 1px solid var(--borde-cristal); 
+}
+.icono-profesional { width: 85px; height: 85px; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5)); transition: transform 0.3s; }
+.tarjeta-recurso:hover .icono-profesional { transform: scale(1.1) rotate(-5deg); }
+.imagen-real { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; transition: opacity 0.3s; }
+.tarjeta-recurso:hover .imagen-real { opacity: 1; }
+
+.recurso-info-zona { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; align-items: center;}
+.recurso-titulo { margin: 0 0 20px 0; text-align: center; font-weight: 700; font-size: 1.1em; color: white; line-height: 1.4;}
+.recurso-acciones { display: flex; gap: 10px; margin-top: auto; justify-content: center; width: 100%;}
+.texto-bloqueado { color: var(--texto-gris); font-style: italic; font-size: 0.85em; background: rgba(0,0,0,0.3); padding: 10px 15px; border-radius: 8px; width: 100%; text-align: center; border: 1px solid rgba(255,255,255,0.05);}
+
+/* --- BOTONES PREMIUM --- */
+button, .btn-descargar, .btn-volver, .btn-entrar, .btn-subir {
+    font-family: 'Plus Jakarta Sans', sans-serif; border: none; border-radius: 10px;
+    padding: 12px 24px; cursor: pointer; font-weight: 700; transition: all 0.3s ease;
+    text-decoration: none; display: inline-block; text-align: center;
+}
+.btn-primario, .btn-entrar, .btn-descargar, .btn-subir {
+    background: var(--gradiente-primario); color: white;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+}
+.btn-primario:hover, .btn-entrar:hover, .btn-descargar:hover, .btn-subir:hover {
+    background: var(--gradiente-hover); transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+}
+.btn-volver { background: rgba(255,255,255,0.05); color: white; border: 1px solid var(--borde-cristal); }
+.btn-volver:hover { background: rgba(255,255,255,0.15); }
+.btn-eliminar { background: transparent; border: 1px solid #ff4757; color: #ff4757; }
+.btn-eliminar:hover { background: #ff4757; color: white; box-shadow: 0 0 15px rgba(255, 71, 87, 0.4); }
+
+/* --- MODAL Y FORMULARIOS DE SUBIDA --- */
+.modal-fondo {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8); backdrop-filter: blur(10px);
+    z-index: 2000; justify-content: center; align-items: center;
+}
+.modal-contenido { width: 90%; max-width: 420px; padding: 40px; position: relative; }
+.modal-contenido input, .form-subida input {
+    width: 100%; padding: 15px; margin: 10px 0 20px; background: rgba(0,0,0,0.5);
+    border: 1px solid var(--borde-cristal); color: white; border-radius: 8px; 
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 400; transition: border-color 0.3s;
+}
+.modal-contenido input:focus, .form-subida input[type="text"]:focus { border-color: #8b5cf6; outline: none; box-shadow: 0 0 15px rgba(139, 92, 246, 0.3); }
+.cerrar-btn { position: absolute; top: 15px; right: 20px; font-size: 2em; cursor: pointer; color: var(--texto-gris); line-height: 1;}
+.cerrar-btn:hover { color: white; }
+
+#panel-subida { padding: 35px; margin-bottom: 50px; }
+.form-subida { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
+.form-subida input { margin: 0; }
+.form-subida input[type="text"] { flex-grow: 1; }

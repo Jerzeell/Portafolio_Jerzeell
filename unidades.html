@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio | Jerzeell Oyola</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <img src="logo.jpg" alt="Logo UPLA" style="height: 45px; margin-right: 15px; border-radius: 8px; background: white; padding: 2px;">
+            <div>
+                <h1 style="margin: 0; font-size: 1.1em; color: white;">Portafolio Académico</h1>
+                <p style="margin: 0; font-size: 0.75em; color: var(--texto-gris);">Ing. de Software</p>
+            </div>
+        </div>
+        <div class="nav-botones">
+            <button id="btn-abrir-login" class="btn-volver">Entrar</button>
+            <button id="btn-abrir-registro" class="btn-primario">Registrarse</button>
+        </div>
+    </nav>
+
+    <header class="hero-section fondo-animado">
+        <div class="hero-contenido">
+            <span class="hero-badge">Ciclo Académico 2026</span>
+            <h1 class="hero-titulo">Líderes en<br>Arquitectura de Software</h1>
+            <p class="hero-subtitulo">Explora fundamentos, estándares internacionales y diseño arquitectónico a través de un portafolio interactivo de alto rendimiento.</p>
+            <div class="hero-botones">
+                <button class="btn-primario" style="padding: 15px 35px; font-size: 1.1em;" onclick="document.getElementById('seccion-unidades').scrollIntoView({behavior: 'smooth'})">Comenzar a explorar</button>
+                <button class="btn-volver" style="padding: 15px 35px; font-size: 1.1em; background: rgba(255,255,255,0.05);" onclick="document.getElementById('btn-abrir-login').click()">Iniciar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="contenedor" id="seccion-unidades">
+        <h2 class="titulo-pagina" style="text-align: left; margin-top: 20px;">Unidades del Curso</h2>
+        
+        <div class="lista-dashboard" id="contenedor-unidades">
+            <p style="text-align: center; width: 100%;">Cargando contenido...</p>
+        </div>
+    </div>
+
+    <div id="modal-auth" class="modal-fondo">
+        <div class="glass-panel modal-contenido">
+            <span id="cerrar-modal" class="cerrar-btn">&times;</span>
+            <h3 id="modal-titulo" style="margin-top: 0; font-size: 1.5em;">Bienvenido</h3>
+            <p style="color: var(--texto-gris); margin-bottom: 20px; font-size: 0.9em;">Ingresa tus credenciales para continuar.</p>
+            
+            <input type="email" id="email" placeholder="Correo electrónico">
+            <input type="password" id="password" placeholder="Contraseña">
+            
+            <button class="btn-primario" id="btn-accion-auth" style="width: 100%; margin-top: 15px;">Continuar</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

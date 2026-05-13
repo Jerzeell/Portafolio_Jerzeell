@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio | Jerzeell Oyola</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-logo" style="display: flex; align-items: center;">
+            <img src="logo.jpg" alt="Logo UPLA" style="height: 45px; margin-right: 15px; background: white; padding: 2px; border-radius: 5px;">
+            <h1 style="font-size: 1.1em; color: white; margin: 0;">Arquitectura de Software</h1>
+        </div>
+        <div class="nav-botones">
+            <button id="btn-abrir-login" class="btn-volver">Entrar</button>
+            <button id="btn-abrir-registro" class="btn-primario">Registrarse</button>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="hero-contenido">
+            <h1 class="hero-titulo">Líderes en<br>Arquitectura</h1>
+            <p class="hero-subtitulo">Portafolio académico de ingeniería de software. Calidad, estándares y diseño estructural.</p>
+            <button class="btn-primario" onclick="document.getElementById('seccion-unidades').scrollIntoView({behavior: 'smooth'})">Comenzar Exploración</button>
+        </div>
+    </header>
+
+    <div class="contenedor" id="seccion-unidades">
+        <h2 style="color: #3b82f6; text-align: center; font-size: 2.2em; font-weight: 800; margin-bottom: 40px;">Unidades del Curso</h2>
+        <div class="grid-unidades" id="contenedor-unidades">
+            </div>
+    </div>
+
+    <div id="modal-auth" class="modal-fondo">
+        <div class="glass-panel modal-contenido">
+            <span id="cerrar-modal" class="cerrar-btn">&times;</span>
+            <h3 id="modal-titulo" style="margin-top: 0; font-size: 1.5em; color: white;">Bienvenido</h3>
+            <p style="color: var(--texto-gris); margin-bottom: 20px; font-size: 0.9em;">Ingresa tus credenciales para continuar.</p>
+            
+            <input type="email" id="email" placeholder="Correo electrónico">
+            <input type="password" id="password" placeholder="Contraseña">
+            
+            <button class="btn-primario" id="btn-accion-auth" style="width: 100%; margin-top: 15px;">Continuar</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth.js"></script>
+</body>
+</html>
